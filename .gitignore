@@ -1,0 +1,9 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+
+# Ignore big model files or datasets if necessary, but we need Smoke Fire.pt to be pushed so Render can use it
+# Wait, Render memory limits and Git LFS limits might apply, but 5MB is fine for Git without LFS
