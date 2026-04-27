@@ -10,26 +10,17 @@ An AI-powered real-time fire and smoke detection system utilizing YOLO-based mac
 
 ---
 
-## 🚀 Deployment on Railway
-This project is configured to easily deploy both the frontend (Streamlit) and backend (FastAPI) to [Railway](https://railway.app/).
+## 🚀 Deployment on Render
+This project is configured to easily deploy both the frontend (Streamlit) and backend (FastAPI) to [Render](https://render.com/).
 
+### Standard Deployment (Blueprint)
 1. Fork or push this repository to your GitHub account.
-2. Log in to [Railway](https://railway.app/) and create a **New Project**.
-3. Select **Deploy from GitHub repo** and choose your repository.
-4. Since this repository contains both a frontend and backend, you will create **two services** pointing to the same repository in your Railway project.
-    
-    **For the Frontend (Streamlit) Service:**
-    - Go to the service **Settings** -> **Deploy**.
-    - Scroll down to **Start Command** and set it to:
-      `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-
-    **For the Backend API (FastAPI) Service:**
-    - Inside your Railway project, click **New** -> **GitHub Repo** and choose the same repository again.
-    - Go to this new service's **Settings** -> **Deploy**.
-    - Set the **Start Command** to:
-      `uvicorn api:app --host 0.0.0.0 --port $PORT`
-
-5. Railway will automatically build and deploy both services. Generate a public domain in the **Networking** tab for each service to access them!
+2. Log in to Render.
+3. Go to **Blueprints** and click **New Blueprint Instance**.
+4. Connect to your repository.
+5. Render will detect the `render.yaml` file and automatically configure **two Web Services**:
+    - A FastAPI backend API service.
+    - A Streamlit frontend dashboard.
 
 ---
 
